@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgotten Shores — Japanese Latin American Internment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F2E8;
+      --white: #FDFAF5;
+      --ink: #1C1914;
+      --ink-light: #3D3629;
+      --amber: #C8892A;
+      --amber-dark: #8B6014;
+      --amber-light: #F0C97A;
+      --border: #D8CEBB;
+      --muted: #7A7060;
+      --dark: #1C1914;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      color: var(--amber);
+      font-style: italic;
+      text-decoration: none;
+      padding: 1rem 0;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 1rem 0.8rem;
+      color: #C4BAA8;
+      text-decoration: none;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links li a:hover { color: var(--white); }
+
+    .nav-links li a.active {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+
+    /* MOBILE NAV */
+    .mobile-nav { position: relative; }
+
+    .mobile-nav-btn {
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      padding: 1rem;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .mobile-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #111009;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      min-width: 180px;
+      z-index: 200;
+    }
+
+    .mobile-dropdown.open { display: block; }
+
+    .mobile-dropdown a {
+      display: block;
+      padding: 0.8rem 1.5rem;
+      color: #C4BAA8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color 0.15s;
+    }
+
+    .mobile-dropdown a:hover,
+    .mobile-dropdown a.active { color: var(--amber); }
+
+    /* PAGE SYSTEM */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* LAYOUT */
+    .container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+    .container-wide { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* TYPE */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    .prose { font-size: 1.02rem; line-height: 1.82; }
+    .prose p { margin-bottom: 1.3em; }
+    .prose p:last-child { margin-bottom: 0; }
+
+    /* UTILITIES */
+    .section { padding: 5rem 0; }
+    .section-sm { padding: 3rem 0; }
+
+    .section-label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-family: 'Source Serif 4', serif;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+
+    .divider {
+      width: 50px;
+      height: 2px;
+      background: var(--amber);
+      margin: 2.5rem 0;
+    }
+
+    .highlight-box {
+      background: rgba(200, 137, 42, 0.07);
+      border: 1px solid rgba(200, 137, 42, 0.28);
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .highlight-box p {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: var(--ink-light);
+    }
+
+    /* ========================
+       PAGE HEADER (shared)
+    ======================== */
+    .page-header {
+      background: var(--ink);
+      color: var(--white);
+      padding: 4rem 0 3rem;
+    }
+
+    .page-header-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      font-family: 'Source Serif 4', serif;
+    }
+
+    .page-header h2 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      margin-bottom: 1rem;
+    }
+
+    .page-header-sub {
+      font-size: 1.05rem;
+      color: #A89F8F;
+      max-width: 560px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: #5A5044;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+
+    footer span { color: var(--amber); }
+
+    /* ========================
+       HOME
+    ======================== */
+    .hero {
+      background: var(--dark);
+      color: var(--white);
+      padding: 7rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200,137,42,0.07) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+      font-family: 'Source Serif 4', serif;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.13;
+      margin-bottom: 1.5rem;
+      max-width: 680px;
+    }
+
+    .hero-rule {
+      width: 60px;
+      height: 2px;
+      background: var(--amber);
+      margin-bottom: 2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: #C4BAA8;
+      max-width: 560px;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: #A89F8F;
+      line-height: 1.45;
+      max-width: 170px;
+    }
+
+    .page-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 600px) {
+      .page-nav-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .page-nav-card {
+      background: var(--white);
+      padding: 1.75rem 1.5rem;
+      cursor: pointer;
+      transition: background 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .page-nav-card:hover { background: #EDE7D9; }
+
+    .page-nav-card-num {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-family: 'Source Serif 4', serif;
+    }
+
+    .page-nav-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .page-nav-card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ========================
+       CONTEXT / TIMELINE
+    ======================== */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.55rem;
+      top: 0.5rem;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.1rem;
+      top: 0.45rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid var(--border);
+    }
+
+    .timeline-item.hl::before {
+      background: var(--amber);
+      border-color: var(--amber);
+      width: 12px;
+      height: 12px;
+      left: -2.2rem;
+      top: 0.38rem;
+    }
+
+    .timeline-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.18rem;
+    }
+
+    .timeline-event {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-detail {
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      line-height: 1.65;
+    }
+
+    /* ========================
+       THEIR STORY
+    ======================== */
+    .pull-quote {
+      border-left: 4px solid var(--amber);
+      padding: 1.5rem 2rem;
+      background: var(--white);
+      margin: 2.5rem 0;
+    }
+
+    .pull-quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .pull-quote-attr {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .profile-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+    }
+
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-dates {
+      font-size: 0.76rem;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .profile-text {
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: var(--ink-light);
+    }
+
+    .callout {
+      background: var(--ink);
+      color: var(--white);
+      padding: 3rem;
+      margin: 3.5rem 0;
+    }
+
+    .callout h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .callout p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #C4BAA8;
+      margin-bottom: 1rem;
+    }
+
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* ========================
+       THE BETRAYAL
+    ======================== */
+    .betrayal-intro {
+      font-size: 1.1rem;
+      line-height: 1.82;
+      color: var(--ink-light);
+      max-width: 680px;
+    }
+
+    .betrayal-items { margin-top: 2.5rem; }
+
+    .betrayal-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 2rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .betrayal-item:first-child { border-top: 1px solid var(--border); }
+
+    .betrayal-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      opacity: 0.55;
+    }
+
+    .betrayal-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .betrayal-content p {
+      font-size: 0.97rem;
+      line-height: 1.82;
+      color: var(--ink-light);
+    }
+
+    /* ========================
+       TODAY
+    ======================== */
+    .parallel-item {
+      border-left: 3px solid var(--border);
+      padding: 0 0 2rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .parallel-item.amber { border-left-color: var(--amber); }
+
+    .parallel-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 0.2rem;
+    }
+
+    .parallel-heading {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .parallel-text {
+      font-size: 0.94rem;
+      color: var(--ink-light);
+      line-height: 1.75;
+    }
+
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 500px) {
+      .org-grid { grid-template-columns: 1fr; }
+    }
+
+    .org-card { background: var(--white); padding: 1.5rem; }
+
+    .org-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .org-url {
+      font-size: 0.77rem;
+      color: var(--amber);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+
+    .org-url:hover { text-decoration: underline; }
+
+    .org-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ========================
+       WEIGH IN
+    ======================== */
+    .reflection-section {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reflection-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .reflection-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .actions-list { list-style: none; margin-top: 1.25rem; }
+
+    .actions-list li {
+      padding: 1rem 1rem 1rem 1.5rem;
+      border-left: 3px solid var(--amber);
+      margin-bottom: 1rem;
+      background: var(--white);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* ========================
+       SOURCES
+    ======================== */
+    .source-group { margin-bottom: 3rem; }
+
+    .source-label-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      margin-bottom: 0.35rem;
+      font-family: 'Source Serif 4', serif;
+      font-weight: 600;
+    }
+
+    .source-label-tag.primary { background: var(--amber); color: var(--white); }
+    .source-label-tag.secondary { background: var(--border); color: var(--ink-light); }
+
+    .source-entry {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .source-entry:first-of-type { border-top: 1px solid var(--border); }
+
+    .source-citation {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: var(--ink-light);
+    }
+
+    .source-citation em { font-style: italic; }
+
+    /* ========================
+       RESPONSIVE
+    ======================== */
+    @media (max-width: 700px) {
+      body { font-size: 16px; }
+
+      .nav-links { display: none; }
+
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stats-row .stat:last-child { grid-column: 1 / -1; }
+
+      .betrayal-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .betrayal-number { font-size: 2.5rem; }
+
+      .callout { padding: 2rem 1.5rem; }
+
+      .hero { padding: 4rem 0 3rem; }
+      .hero h1 { font-size: clamp(1.75rem, 7vw, 2.4rem); }
+    }
+
+    @media (min-width: 701px) {
+      .mobile-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-brand" onclick="showPage('home')">Forgotten Shores</button>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" class="active" data-page="home">Home</a></li>
+      <li><a onclick="showPage('context')" data-page="context">Context</a></li>
+      <li><a onclick="showPage('story')" data-page="story">Their Story</a></li>
+      <li><a onclick="showPage('betrayal')" data-page="betrayal">The Betrayal</a></li>
+      <li><a onclick="showPage('today')" data-page="today">Today</a></li>
+      <li><a onclick="showPage('weighin')" data-page="weighin">Weigh In</a></li>
+      <li><a onclick="showPage('sources')" data-page="sources">Sources</a></li>
+    </ul>
+    <div class="mobile-nav">
+      <button class="mobile-nav-btn" onclick="toggleMobileNav()">&#9776;</button>
+      <div class="mobile-dropdown" id="mobileDropdown">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('context')">Context</a>
+        <a onclick="showPage('story')">Their Story</a>
+        <a onclick="showPage('betrayal')">The Betrayal</a>
+        <a onclick="showPage('today')">Today</a>
+        <a onclick="showPage('weighin')">Weigh In</a>
+        <a onclick="showPage('sources')">Sources</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ========================
+     PAGE 1: HOME
+======================== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">Forgotten Shores — A History of Japanese Latin American Internment</span>
+      <h1>They were taken from their homes in Peru. Then imprisoned in America.</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-subtitle">During World War II, the United States pressured thirteen Latin American countries to deport their Japanese residents to U.S. concentration camps. The government confiscated their passports on arrival, then used their missing documentation to label them "illegal aliens." Most of the world has never heard their story.</p>
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-number">2,200+</div>
+          <div class="stat-label">Japanese Latin Americans deported to U.S. internment camps</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">13</div>
+          <div class="stat-label">Latin American countries pressured by the United States</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">$0</div>
+          <div class="stat-label">Received by most in the 1988 Civil Liberties Act reparations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sm">
+    <div class="container">
+      <span class="section-label">Explore the Site</span>
+    </div>
+    <div class="container-wide">
+      <div class="page-nav-grid">
+        <div class="page-nav-card" onclick="showPage('context')">
+          
+          <div class="page-nav-card-title">Context</div>
+          <div class="page-nav-card-desc">The history of Japanese American internment and its lesser-known Latin American chapter</div>
+        </div>
+        <div class="page-nav-card" onclick="showPage('story')">
+          
+          <div class="page-nav-card-title">Their Story</div>
+          <div class="page-nav-card-desc">Profiles of key figures, firsthand accounts, and life inside the camps</div>
+        </div>
+        <div class="page-nav-card" onclick="showPage('betrayal')">
+          
+          <div class="page-nav-card-title">The Betrayal</div>
+          <div class="page-nav-card-desc">How Japanese Latin Americans were excluded from the 1988 reparations — and offered a fraction in return</div>
+        </div>
+        <div class="page-nav-card" onclick="showPage('today')">
+          
+          <div class="page-nav-card-title">Today</div>
+          <div class="page-nav-card-desc">Modern echoes: the Muslim travel ban, ICE detention, and the organizations still fighting</div>
+        </div>
+        <div class="page-nav-card" onclick="showPage('weighin')">
+          
+          <div class="page-nav-card-title">Weigh In</div>
+          <div class="page-nav-card-desc">Personal reflection on why this history matters and what we can do now</div>
+        </div>
+        <div class="page-nav-card" onclick="showPage('sources')">
+          
+          <div class="page-nav-card-title">Sources</div>
+          <div class="page-nav-card-desc">Primary and secondary sources, works cited in MLA format</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================
+     PAGE 2: CONTEXT
+======================== -->
+<div class="page" id="page-context">
+  <div class="page-header">
+    <div class="container">
+      <span class="page-header-eyebrow">Origins &amp; Connection to U.S. History</span>
+      <h2>Context: A History Within a History</h2>
+      <p class="page-header-sub">The story of Japanese Latin American internment starts with the broader history of Japanese American internment. Most people know some of that history. Fewer know how it reached into Latin America.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <span class="section-label">Part One</span>
+      <h2 class="section-heading">Japanese American Internment: The Larger Story</h2>
+      <div class="prose">
+        <p>Long before Pearl Harbor, Japanese immigrants in the United States faced systematic legal exclusion. The 1913 California Alien Land Law barred Japanese immigrants, labeled "aliens ineligible for citizenship," from owning agricultural land. The Immigration Act of 1924 went further, effectively banning all Japanese immigration entirely.</p>
+        <p>Then came December 7, 1941. Within hours of the Japanese attack on Pearl Harbor, the FBI began arresting Japanese American community leaders. Seventy-four days later, President Franklin D. Roosevelt signed Executive Order 9066, authorizing the forced removal and incarceration of anyone the military deemed a threat. In practice, it targeted almost exclusively the 120,000 Japanese Americans living on the West Coast, roughly two-thirds of whom were American citizens.</p>
+        <p>They were given days to sell everything they owned. Families were sent to remote camps scattered across the interior: Manzanar, Topaz, Minidoka, Heart Mountain, and others, all surrounded by barbed wire and guard towers. The government called them "evacuation centers." Survivors called them concentration camps.</p>
+        <p>In 1944, the Supreme Court upheld this policy in <em>Korematsu v. United States</em>, ruling that national security justified the exclusion. That same year, <em>Ex parte Endo</em> ruled that the government could not detain citizens whose loyalty had been established, forcing the camps to begin closing. The damage, by then, was done.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <span class="section-label">Part Two</span>
+      <h2 class="section-heading">The Lesser-Known Chapter: Japanese Latin Americans</h2>
+      <div class="prose">
+        <p>What almost no history textbook covers is what happened south of the U.S. border. The United States government, citing wartime intelligence concerns and a desire to hold Japanese nationals as potential hostages for prisoner exchanges, pressured thirteen Latin American countries to identify, arrest, and deport their Japanese residents to U.S. custody.</p>
+        <p>Peru was the largest contributor, shipping more than 1,800 Japanese Peruvians to the United States. These were people who had spent decades building their lives in Peru. They were given no trial and no hearing. When their ships arrived at U.S. ports, their passports were confiscated by the State Department, and they were officially recorded as having entered without documentation, labeled "illegal aliens" by the government that had brought them there.</p>
+        <p>They were sent to the Crystal City Family Internment Camp in Texas, run by the Immigration and Naturalization Service rather than the War Relocation Authority. This distinction would matter enormously later: it meant even fewer legal protections, and it would be used to exclude them from the reparations that were supposed to address exactly this kind of harm.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div style="background: var(--white); padding: 4rem 0;">
+    <div class="container">
+      <span class="section-label">Timeline</span>
+      <h2 class="section-heading">Key Dates: 1913&ndash;2018</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-year">1913</div>
+          <div class="timeline-event">California Alien Land Law</div>
+          <div class="timeline-detail">California bars Japanese immigrants — classified as "aliens ineligible for citizenship" — from owning agricultural land, establishing a legal foundation for anti-Japanese discrimination nationwide.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1924</div>
+          <div class="timeline-event">Immigration Act of 1924</div>
+          <div class="timeline-detail">Congress effectively bans all Japanese immigration to the United States, cementing racial exclusion in federal law a generation before Pearl Harbor.</div>
+        </div>
+
+        <div class="timeline-item hl">
+          <div class="timeline-year">December 7, 1941</div>
+          <div class="timeline-event">Attack on Pearl Harbor</div>
+          <div class="timeline-detail">Japan attacks the U.S. naval base in Hawaii. Within hours, the FBI begins arresting Japanese American community leaders. Anti-Japanese hysteria spreads rapidly across the country and throughout Latin America.</div>
+        </div>
+
+        <div class="timeline-item hl">
+          <div class="timeline-year">February 19, 1942</div>
+          <div class="timeline-event">Executive Order 9066 Signed</div>
+          <div class="timeline-detail">President Roosevelt authorizes the military to designate exclusion zones and remove anyone deemed a threat — applied almost entirely against 120,000 Japanese Americans on the West Coast, two-thirds of whom are U.S. citizens.</div>
+        </div>
+
+        <div class="timeline-item hl">
+          <div class="timeline-year">1942</div>
+          <div class="timeline-event">U.S. Pressures Latin America to Deport Japanese Residents</div>
+          <div class="timeline-detail">The U.S. State Department pressures Peru and 12 other Latin American countries to arrest and hand over Japanese residents. Peru ships more than 1,800 Japanese Peruvians to U.S. custody. On arrival, their passports are confiscated and they are labeled "illegal aliens" — a status imposed by the government that brought them there.</div>
+        </div>
+
+        <div class="timeline-item hl">
+          <div class="timeline-year">1942&ndash;1945</div>
+          <div class="timeline-event">~2,200 Japanese Latin Americans Held in U.S. Internment Camps</div>
+          <div class="timeline-detail">Japanese Latin Americans are confined primarily at Crystal City Family Internment Camp in Texas, operated by the INS. Unlike Japanese American internees held by the War Relocation Authority, they have no legal status, no property rights in the U.S., and no clear path to citizenship anywhere.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1944</div>
+          <div class="timeline-event"><em>Korematsu v. United States</em></div>
+          <div class="timeline-detail">The Supreme Court upholds Japanese American internment as constitutional in a 6&ndash;3 decision. Justice Frank Murphy's dissent calls it "the legalization of racism." The ruling stands for 74 years.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1944</div>
+          <div class="timeline-event"><em>Ex parte Endo</em></div>
+          <div class="timeline-detail">The Supreme Court unanimously rules that the government cannot detain loyal U.S. citizens indefinitely. The decision compels the War Relocation Authority to begin closing camps — but Japanese Latin Americans, classified differently, are not covered.</div>
+        </div>
+
+        <div class="timeline-item hl">
+          <div class="timeline-year">1945</div>
+          <div class="timeline-event">War Ends &mdash; Statelessness Begins</div>
+          <div class="timeline-detail">The U.S. moves to deport Japanese Latin Americans to Japan — a country many had never lived in. Peru refuses to accept them back. Hundreds become effectively stateless: no country, no passport, no recognized identity. Many spend years fighting deportation from within U.S. borders.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1948</div>
+          <div class="timeline-event">Japanese American Evacuation Claims Act</div>
+          <div class="timeline-detail">Offers minimal, underpaid compensation to Japanese Americans for property losses. Japanese Latin Americans are excluded entirely — they had no legal status as U.S. residents, because the U.S. had stripped it on arrival.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1981</div>
+          <div class="timeline-event">Commission on Wartime Relocation and Internment of Civilians Created</div>
+          <div class="timeline-detail">Congress establishes a commission to formally examine the internment. Survivors testify before the commission about the trauma, economic destruction, and lasting harm caused by their incarceration.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1983</div>
+          <div class="timeline-event"><em>Personal Justice Denied</em> Report; Korematsu Conviction Vacated</div>
+          <div class="timeline-detail">The commission concludes that internment was driven by "race prejudice, war hysteria, and a failure of political leadership" — not military necessity. The same year, newly discovered documents showing government misconduct lead a federal court to vacate Fred Korematsu's criminal conviction.</div>
+        </div>
+
+        <div class="timeline-item hl">
+          <div class="timeline-year">1988</div>
+          <div class="timeline-event">Civil Liberties Act &mdash; Japanese Latin Americans Excluded</div>
+          <div class="timeline-detail">President Reagan signs the Civil Liberties Act: $20,000 and a formal apology to qualifying Japanese American internees. The law requires recipients to have been U.S. citizens or permanent residents at the time of internment. Japanese Latin Americans — whose documentation the U.S. had seized — do not qualify. The status the government imposed on them becomes the reason they are denied recognition.</div>
+        </div>
+
+        <div class="timeline-item hl">
+          <div class="timeline-year">1996</div>
+          <div class="timeline-event"><em>Mochizuki v. United States</em> &mdash; $5,000 Settlement</div>
+          <div class="timeline-detail">A class-action lawsuit by Japanese Latin American internees results in a settlement of $5,000 per person — one quarter of what Japanese Americans received eight years earlier. Acceptance requires waiving all future legal claims. Many survivors, on principle, refuse.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2018</div>
+          <div class="timeline-event"><em>Korematsu</em> Formally Overturned</div>
+          <div class="timeline-detail">In <em>Trump v. Hawaii</em>, Chief Justice Roberts formally repudiates <em>Korematsu v. United States</em>, calling it "gravely wrong the day it was decided" — 74 years after the ruling. No equivalent formal action has been taken specifically on behalf of Japanese Latin American internees.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================
+     PAGE 3: THEIR STORY
+======================== -->
+<div class="page" id="page-story">
+  <div class="page-header">
+    <div class="container">
+      <span class="page-header-eyebrow">Human Focus</span>
+      <h2>Their Story</h2>
+      <p class="page-header-sub">Behind the statistics are families, names, and lives. These are some of them.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <!-- Primary Source Pull Quote — FILL IN -->
+      <div class="pull-quote">
+        <p class="pull-quote-text">
+          "We were not allowed to even step out of the hold of the ship. We had no way even to confirm the position of the sun or stars, so we had no way of determining where the ship was heading."
+        </p>
+        <p class="pull-quote-attr">&mdash; Seiichi Higashide, <em>Adios to Tears</em> (University of Washington Press, 2000) &nbsp;[Primary Source]</p>
+      </div>
+
+      <div class="prose" style="margin-bottom: 2.5rem;">
+        <p>Seiichi Higashide's memoir, <em>Adios to Tears</em>, is one of the only book-length firsthand accounts of the Japanese Latin American internment experience in English. Higashide was a prosperous businessman in Ica, Peru, when he was arrested by Peruvian police in 1944 and deported to the United States. He spent years inside Crystal City, Texas, before eventually — through long legal struggle — being permitted to remain in America: a country he had never chosen to live in. His memoir documents not only the physical conditions of internment but the profound psychological violence of being told, by multiple governments, that you belong nowhere.</p>
+        <p>The broader Japanese American internment experience is documented in other essential firsthand accounts. Jeanne Wakatsuki Houston's <em>Farewell to Manzanar</em> (1973), written with her husband James D. Houston, recounts her childhood at Manzanar and remains one of the most widely read memoirs of the era. George Takei's graphic memoir <em>They Called Us Enemy</em> (2019) offers another firsthand account, tracing his family's removal from Los Angeles to the Rohwer and Tule Lake camps when he was four years old. Together these accounts place the Japanese Latin American experience within the broader human reality of what incarceration meant for thousands of families across the continent.</p>
+      </div>
+
+      <span class="section-label">Key Figures</span>
+      <h2 class="section-heading">Profiles</h2>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <div class="profile-name">Seiichi Higashide</div>
+          <div class="profile-dates">1909&ndash;1997 &nbsp;&bull;&nbsp; Japanese Peruvian Internee &amp; Memoirist</div>
+          <p class="profile-text">Born in Japan, Higashide emigrated to Peru as a young man and built a prosperous business and family in the coastal city of Ica. In 1944, Peruvian police arrested him without charges or warning and deported him to the United States along with hundreds of others. Held at Crystal City, Texas, he and his family were among those the U.S. later attempted to deport to Japan. After years of legal limbo, he was eventually permitted to remain in the United States. His memoir <em>Adios to Tears</em>, published in English in 2000, remains the most detailed firsthand account of the Japanese Latin American internment experience in English.</p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-name">Fred Korematsu</div>
+          <div class="profile-dates">1919&ndash;2005 &nbsp;&bull;&nbsp; Japanese American Civil Rights Figure</div>
+          <p class="profile-text">Fred Korematsu was an American-born welder from Oakland, California, who refused to report to an internment camp in 1942. He was arrested and convicted of violating military orders. They sent him to a camp anyway. His case reached the Supreme Court, which upheld his conviction in 1944 in what became one of the most criticized rulings in the Court's history. In 1983, his conviction was vacated after newly discovered documents showed the government had withheld evidence. In 2018, the Supreme Court formally overturned <em>Korematsu</em>. His daughter Karen founded the Korematsu Institute and filed legal briefs against the 2017 Muslim travel ban.</p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-name">Mitsuye Endo</div>
+          <div class="profile-dates">1920&ndash;2006 &nbsp;&bull;&nbsp; Japanese American Legal Challenger</div>
+          <p class="profile-text">Mitsuye Endo was a California civil service worker who lost her government job because of the internment orders and then allowed the ACLU to file a habeas corpus petition on her behalf. Her case, <em>Ex parte Endo</em>, argued that the government had no authority to detain a loyal citizen. In 1944 the Supreme Court ruled unanimously in her favor, a ruling that directly forced the camps to close. In practical terms her case ended the internment more concretely than <em>Korematsu</em> did. She has received far less historical attention for it.</p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-name">George Takei</div>
+          <div class="profile-dates">1937&ndash; &nbsp;&bull;&nbsp; Japanese American Internee, Actor &amp; Memoirist</div>
+          <p class="profile-text">George Takei was four years old when his family was removed from their Los Angeles home in 1942 and sent to the Santa Anita Assembly Center, then to the Rohwer War Relocation Center in Arkansas, and finally to Tule Lake in California. In his 2019 graphic memoir <em>They Called Us Enemy</em>, written with Justin Eisinger and Steven Scott and illustrated by Harmony Becker, Takei recounts what it was like to grow up inside the camps: his father trying to explain American democracy from behind barbed wire, the daily humiliations, the uncertainty about what came next. The book has become one of the most widely read introductions to the internment experience.</p>
+        </div>
+
+        <div class="profile-card" style="border-style: dashed;">
+          <div class="profile-name">Art (Isamu) Shibayama</div>
+          <div class="profile-dates">1930&ndash;2018 &nbsp;&bull;&nbsp; Japanese Peruvian Internee &amp; Redress Activist</div>
+          <p class="profile-text">Art Shibayama was thirteen years old in March 1944 when Peruvian police rounded up his entire family at gunpoint and marched them to the port of Callao. His father ran a textile import business. His grandparents owned a department store. None of it mattered. They were loaded aboard the USS Cuba, transported through the Panama Canal to New Orleans, subjected to delousing, then put on a train to Crystal City, Texas. At Crystal City, Shibayama was placed two grade levels below where he had been in Peru. He delivered mail around the camp and played baseball. After the war, the U.S. tried to deport the family to Japan. None of them had ever lived there. For the next seven decades, Shibayama fought for recognition. In 1999 he received $5,000 from a class-action settlement. Japanese Americans had received $20,000. In 2017, at age 87, he testified before the Inter-American Commission on Human Rights, where the commissioner from Peru offered him a personal apology. He died in 2018. The United States never did.</p>
+          <a href="https://ddr.densho.org/interviews/ddr-densho-1000-151-14/" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.75rem; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); text-decoration:none; border-bottom:1px solid var(--amber); padding-bottom:1px;">Oral history interview &rarr; Densho</a>
+        </div>
+      </div>
+
+      <!-- Densho Oral History Quote — FILL IN -->
+      <div class="pull-quote" style="margin-top: 3rem;">
+        <p class="pull-quote-text">
+          "How can I be illegal when we didn't want to come here in the first place and the government brings us here, forces us to come here and bring us at gunpoint?"
+        </p>
+        <p class="pull-quote-attr">&mdash; Art Shibayama, Densho Digital Repository (densho.org) &nbsp;[Primary Source]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crystal City -->
+  <div class="callout">
+    <div class="container">
+      <h3>Life Inside Crystal City, Texas</h3>
+      <p>Crystal City was a family internment camp in the South Texas desert, run by the Immigration and Naturalization Service rather than the War Relocation Authority that oversaw Japanese American camps. That distinction mattered: it placed Japanese Latin Americans in a legal gray zone with even fewer protections, and it would later be used against them when they tried to claim reparations.</p>
+      <p>Families lived in small prefabricated bungalows or converted agricultural quarters on a site that had previously been a migrant farmworker camp. Summers were brutal, regularly above 100 degrees. Water shortages were frequent. Conditions were cramped.</p>
+      <p>Internees still built a functioning community. Schools ran inside the camp, with classes in Japanese, English, and Spanish. People planted gardens and formed cultural organizations. For the Japanese Peruvian families, many of whom spoke little English, the isolation was total: cut off from Peru, unable to speak with most of the people around them, carrying no recognized legal identity anywhere in the world.</p>
+    </div>
+  </div>
+
+  <div class="section-sm">
+    <div class="container">
+      <span class="section-label">The Children</span>
+      <h2 class="section-heading">What Children Experienced</h2>
+      <div class="prose">
+        <p>For the children of Japanese Latin American internees, the camp wasn't an interruption. It was childhood. Some arrived as infants. Older children attended camp-run schools with few resources and no clear future. Many didn't know what country they would grow up in, or whether any country would have them.</p>
+        <p>Japanese American children at least had a homeland to return to. Many Japanese Latin American children had nothing equivalent. Their parents had lost Peruvian status, and the United States didn't recognize them either. By the time the war ended, many had grown up between languages: not fluent in Japanese, not fully at home in Spanish, learning English in a country that might still deport them.</p>
+        <p>The Japanese Peruvian neighborhoods that had existed in Lima, Ica, and other cities before the war were gone. When the war ended, there was no community to go back to. For many, there was no country to go back to either.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================
+     PAGE 4: THE BETRAYAL
+======================== -->
+<div class="page" id="page-betrayal">
+  <div class="page-header">
+    <div class="container">
+      <span class="page-header-eyebrow">Reparations Injustice</span>
+      <h2>The Betrayal</h2>
+      <p class="page-header-sub">Being imprisoned was the first injustice. Being written out of the reparations that followed was the second.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <p class="betrayal-intro">The 1988 Civil Liberties Act is remembered as a landmark moment of American accountability. For Japanese Latin Americans, it was a second exclusion. When the U.S. tried to address what it had done, it used the same legal conditions it had created in 1942 to keep most of them from qualifying. The wrong didn't get corrected. It got compounded.</p>
+
+      <div class="betrayal-items">
+
+        <div class="betrayal-item">
+          <div class="betrayal-number">01</div>
+          <div class="betrayal-content">
+            <h3>The Trap</h3>
+            <p>When Japanese Latin Americans arrived at U.S. ports, the State Department took their passports. The documents had already been seized or invalidated by the governments that deported them. They were then officially recorded as having arrived without documentation. People who were forcibly brought to the United States by the United States got labeled "illegal aliens" by the United States. The government created their undocumented status, then spent decades using it against them.</p>
+          </div>
+        </div>
+
+        <div class="betrayal-item">
+          <div class="betrayal-number">02</div>
+          <div class="betrayal-content">
+            <h3>The Abandonment</h3>
+            <p>When the war ended, Japanese Latin Americans had no country. Peru, responding to wartime pressure and anti-Japanese sentiment, had effectively closed its doors to the community it had handed over. When the U.S. tried to deport Japanese Latin Americans to Japan, Peru refused to take them back. Many had never lived in Japan. Some had children born in Peru who had never been there. The United States had made them stateless and then tried to ship them somewhere else to make the problem disappear.</p>
+          </div>
+        </div>
+
+        <div class="betrayal-item">
+          <div class="betrayal-number">03</div>
+          <div class="betrayal-content">
+            <h3>The Exclusion</h3>
+            <p>The Civil Liberties Act of 1988 offered $20,000 and a formal government apology to Japanese Americans who had been interned. To qualify, a recipient had to have been a U.S. citizen or permanent resident at the time of internment. Japanese Latin Americans had been neither. Not because they chose not to be. The U.S. had seized their documentation on arrival and classified them as illegal entrants. The legal status the United States imposed on them in 1942 became, in 1988, the reason the United States could deny them reparations. They were excluded by conditions their imprisonment had created.</p>
+          </div>
+        </div>
+
+        <div class="betrayal-item">
+          <div class="betrayal-number">04</div>
+          <div class="betrayal-content">
+            <h3>The Underpayment</h3>
+            <p>After years of organizing, a class-action lawsuit produced a 1996 settlement. <em>Mochizuki v. United States</em> offered Japanese Latin American internees $5,000, one quarter of what Japanese Americans had received eight years earlier. Accepting the money meant signing away all future legal claims. Many survivors refused. Some were in their seventies and eighties by then. They saw it as a payoff, not recognition. Accepting it would mean the government never had to formally admit what it had done. Some who did accept the money later said they regretted it. The ACLU of Southern California called the outcome a "bittersweet victory." The U.S. government has never issued a formal apology to Japanese Latin American internees.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="highlight-box" style="margin-top:3rem;">
+        <p>The same mechanism keeps reappearing. The U.S. created the conditions: the "illegal alien" classification, the statelessness, the confiscated documents. Then it used those conditions, at every stage, as the reason to deny relief. It was not a coincidence that the 1988 eligibility requirements excluded exactly the people the government had stripped of legal status in 1942. The obstacle got rebuilt each time someone tried to get around it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================
+     PAGE 5: TODAY
+======================== -->
+<div class="page" id="page-today">
+  <div class="page-header">
+    <div class="container">
+      <span class="page-header-eyebrow">Current Standing</span>
+      <h2>Today</h2>
+      <p class="page-header-sub">The logic used to justify internment in 1942 didn't disappear when the war ended. The same arguments have come back, aimed at different groups.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <span class="section-label">Modern Parallels</span>
+      <h2 class="section-heading">The Same Logic, Different Targets</h2>
+
+      <div style="margin-top: 2rem;">
+
+        <div class="parallel-item amber">
+          <div class="parallel-year">2001</div>
+          <div class="parallel-heading">Post-9/11 Targeting of Arab and Muslim Americans</div>
+          <p class="parallel-text">Following the September 11 attacks, the U.S. government launched mass surveillance programs, detention sweeps, and "special registration" requirements targeting Arab, Muslim, and South Asian men. The logic was the same one used to justify Executive Order 9066: national security threat, defined by ethnicity and religion, used to justify targeting a community. Japanese American survivors said plainly that this had happened before. Civil liberties organizations drew the same comparison.</p>
+        </div>
+
+        <div class="parallel-item amber">
+          <div class="parallel-year">2017</div>
+          <div class="parallel-heading">The Muslim Travel Ban</div>
+          <p class="parallel-text">President Trump's executive order restricting travel from several majority-Muslim countries prompted a direct response from Japanese American civil rights groups. Karen Korematsu, Fred's daughter, filed a legal brief in federal court arguing that the ban repeated the same discriminatory logic as her father's imprisonment. The Japanese American Citizens League issued a formal statement comparing the ban to Executive Order 9066. The phrase "never again," which Japanese American survivors had used for decades, took on new urgency.</p>
+        </div>
+
+        <div class="parallel-item amber">
+          <div class="parallel-year">2018</div>
+          <div class="parallel-heading"><em>Korematsu</em> Formally Overturned — 74 Years Later</div>
+          <p class="parallel-text">In <em>Trump v. Hawaii</em>, Chief Justice Roberts, writing for the majority upholding the travel ban, formally repudiated <em>Korematsu v. United States</em>, calling it "gravely wrong the day it was decided." The acknowledgment came seven decades after the ruling, long after most of the survivors who had fought for it were gone. For Japanese Latin American families, there is no equivalent. No Supreme Court ruling. No formal repudiation. No apology.</p>
+        </div>
+
+        <div class="parallel-item amber">
+          <div class="parallel-year">Now</div>
+          <div class="parallel-heading">ICE Detention and the "Illegal Alien" Echo</div>
+          <p class="parallel-text">Japanese American survivors and descendants of Japanese Latin American internees have protested at ICE detention facilities, explicitly drawing the comparison: family separation, indefinite confinement, people labeled "illegal" by the same enforcement system that created their undocumented status. The label "illegal alien" was applied to Japanese Latin Americans in 1942 because the U.S. confiscated their passports when they arrived. Survivors who lived through it don't see this as an analogy. They've watched the same arguments used twice.</p>
+        </div>
+
+      </div>
+
+      <div class="divider" style="margin-top: 3rem;"></div>
+
+      <span class="section-label">Organizations</span>
+      <h2 class="section-heading">Who Is Doing This Work Today</h2>
+
+      <div class="org-grid">
+        <div class="org-card">
+          <div class="org-name">Japanese American Citizens League</div>
+          <a class="org-url" href="https://jacl.org" target="_blank" rel="noopener">jacl.org</a>
+          <p class="org-desc">The nation's oldest and largest Asian American civil rights organization. Active in fighting anti-Asian discrimination, immigration policy, and preserving the full history of internment — including the Japanese Latin American chapter.</p>
+        </div>
+
+        <div class="org-card">
+          <div class="org-name">Korematsu Institute</div>
+          <a class="org-url" href="https://korematsuinstitute.org" target="_blank" rel="noopener">korematsuinstitute.org</a>
+          <p class="org-desc">Founded by Karen Korematsu to honor Fred Korematsu's legacy and apply its lessons to contemporary civil liberties. Led the legal response to the 2017 Muslim travel ban.</p>
+        </div>
+
+        <div class="org-card">
+          <div class="org-name">Densho</div>
+          <a class="org-url" href="https://densho.org" target="_blank" rel="noopener">densho.org</a>
+          <p class="org-desc">A nonprofit preserving Japanese American incarceration history through oral histories, a free encyclopedia, and educational resources. Includes Japanese Latin American voices and documentation.</p>
+        </div>
+
+        <div class="org-card">
+          <div class="org-name">ACLU</div>
+          <a class="org-url" href="https://aclu.org" target="_blank" rel="noopener">aclu.org</a>
+          <p class="org-desc">The American Civil Liberties Union has connected Japanese American internment to contemporary civil liberties cases for decades — including immigration detention, surveillance, and the travel ban.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================
+     PAGE 6: WEIGH IN
+======================== -->
+<div class="page" id="page-weighin">
+  <div class="page-header">
+    <div class="container">
+      <span class="page-header-eyebrow">Personal Reflection</span>
+      <h2>Weigh In</h2>
+      <p class="page-header-sub">Why I chose this history, and what I think should come next.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div class="reflection-section">
+        <span class="section-label">Why This Topic</span>
+        <h3>Why I Chose This History</h3>
+        <div class="prose">
+          <p>I'd already heard of Japanese American internment. It came up briefly in school. What I didn't know was that the U.S. had pressured countries in Latin America to round up and hand over their Japanese residents too. When I found out those people were brought here by force, had their passports taken on arrival, and were then officially classified as "illegal aliens" by the government that brought them there, I needed to understand how that happened and how it stayed so unknown.</p>
+          <p>The reparations story is what kept me researching. The injustice created the legal obstacle to fixing the injustice. That felt like something that needed to be written down somewhere people could actually find it.</p>
+        </div>
+      </div>
+
+      <div class="reflection-section">
+        <span class="section-label">Format &amp; Audience</span>
+        <h3>Why a Website, and Who It's For</h3>
+        <div class="prose">
+          <p>A website can actually be shared. A paper gets turned in and graded. This can be sent in a text, linked in a conversation, found by someone doing research a year from now. That felt like the right format for a story that most people haven't heard of.</p>
+          <p>My main audience is my classmates. People who know enough U.S. history to follow the Supreme Court cases and the executive orders, but who probably have the same gaps I did. I wanted to make something that could sit next to what we already know and fill in what's been left out.</p>
+        </div>
+      </div>
+
+      <div class="reflection-section">
+        <span class="section-label">In School and Among Peers</span>
+        <h3>How This History Is Discussed (and Isn't)</h3>
+        <div class="prose">
+          <p>In my experience, Japanese American internment comes up briefly in U.S. history as an example of wartime civil liberties violations. It's usually followed by a mention of the 1988 reparations and presented as a resolved chapter: something that happened, got acknowledged, and was corrected. The Japanese Latin American experience is rarely mentioned. The 2,200 people deported from Peru and eleven other countries are not part of the story as I've encountered it in school.</p>
+          <p>I don't think this is intentional. But the absence matters. When we tell internment as a story that ended with redress, we leave out the people for whom it didn't end that way. We hand students a cleaner version of history than the one that actually happened, and that makes the pattern harder to see when it comes back.</p>
+        </div>
+      </div>
+
+      <div class="reflection-section">
+        <span class="section-label">What Should Be Done</span>
+        <h3>My Opinion</h3>
+        <div class="prose">
+          <p>The most basic thing: the U.S. government has never formally apologized to Japanese Latin American internees. The 1988 Civil Liberties Act gave Japanese Americans a written apology and $20,000. Japanese Latin Americans got neither, because the "illegal alien" status the U.S. assigned them in 1942 made them ineligible. Some received $5,000 in a 1999 settlement, if they agreed to never sue again. Art Shibayama was 87 years old when he testified before the Inter-American Commission on Human Rights in 2017. He died the following year. The apology is still owed.</p>
+          <p>The curriculum matters too. Every history class I've been in covers internment as a closed chapter: something that happened, was recognized, and got fixed. That version isn't accurate. Teaching the complete story doesn't require more time. It just requires not stopping the story before it ends.</p>
+          <p>The harder thing to say is that the patterns didn't stop. The "illegal alien" label, using someone's legal status against them in ways the government itself created, mass detention justified by national security. These aren't just history. I don't think pointing that out is a political position. I think it's just reading carefully.</p>
+        </div>
+      </div>
+
+      <div class="reflection-section">
+        <span class="section-label">What You Can Do</span>
+        <h3>Actions You Can Take</h3>
+        <ul class="actions-list">
+          <li><strong>Learn the full history.</strong> Read the Densho Encyclopedia entry on Japanese Latin Americans at encyclopedia.densho.org. It is free, well-sourced, and takes about fifteen minutes. Share it.</li>
+          <li><strong>Visit the Korematsu Institute.</strong> korematsuinstitute.org connects Fred Korematsu's legacy to current civil liberties cases — including issues that may already matter to you.</li>
+          <li><strong>Support the JACL.</strong> The Japanese American Citizens League (jacl.org) has advocated for Japanese American and Japanese Latin American communities for over eighty years. Their work spans policy, education, and preservation.</li>
+          <li><strong>Tell people this story exists.</strong> If you didn't know about Japanese Latin American internment before today, you now know something most people don't. Tell someone.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================
+     PAGE 7: SOURCES
+======================== -->
+<div class="page" id="page-sources">
+  <div class="page-header">
+    <div class="container">
+      <span class="page-header-eyebrow">Citations</span>
+      <h2>Works Cited</h2>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div class="source-group">
+        <span class="section-label">Primary Sources</span>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation">Higashide, Seiichi. <em>Adios to Tears: The Memoirs of a Japanese-Peruvian Internee in U.S. Concentration Camps</em>. University of Washington Press, 2000.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation">Roosevelt, Franklin D. "Executive Order 9066: Authorizing the Secretary of War to Prescribe Military Areas." 19 Feb. 1942. <em>National Archives</em>, archives.gov/milestone-documents/executive-order-9066.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation">Densho Digital Repository. Oral history interviews with Japanese American and Japanese Latin American internees. <em>Densho</em>, densho.org/collections/oral-history/. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation">Shibayama, Isamu "Art." Oral history interview. <em>Densho Digital Repository</em>, A. Shibayama Collection (ddr-densho-91), ddr.densho.org/ddr-densho-91/. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation">Commission on Wartime Relocation and Internment of Civilians. <em>Personal Justice Denied: Report of the Commission on Wartime Relocation and Internment of Civilians</em>. Civil Liberties Public Education Fund / University of Washington Press, 1997. Originally published 1983.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation"><em>Korematsu v. United States</em>, 323 U.S. 214. Supreme Court of the United States, 1944.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation"><em>Ex parte Endo</em>, 323 U.S. 283. Supreme Court of the United States, 1944.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation">Houston, Jeanne Wakatsuki, and James D. Houston. <em>Farewell to Manzanar</em>. Houghton Mifflin, 1973.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag primary">Primary</span>
+          <p class="source-citation">Takei, George, Justin Eisinger, and Steven Scott. <em>They Called Us Enemy</em>. Illustrated by Harmony Becker, Top Shelf Productions, 2019.</p>
+        </div>
+      </div>
+
+      <div class="source-group">
+        <span class="section-label">Secondary Sources</span>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">"Japanese Latin Americans." <em>Densho Encyclopedia</em>, encyclopedia.densho.org/Japanese_Latin_Americans/. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">National Park Service. "Manzanar National Historic Site." <em>National Park Service</em>, nps.gov/manz. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">Korematsu Institute. "About Fred Korematsu." <em>Korematsu Institute</em>, korematsuinstitute.org. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">Japanese American Citizens League. "JACL: History and Mission." <em>JACL</em>, jacl.org. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">American Civil Liberties Union. "Japanese American Incarceration." <em>ACLU</em>, aclu.org. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation"><em>Trump v. Hawaii</em>, 585 U.S. 667. Supreme Court of the United States, 2018. [Formally repudiating <em>Korematsu v. United States</em> while upholding the Muslim travel ban.]</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">ACLU of Southern California. "Japanese Latin Americans Imprisoned in the U.S. During WWII Win Bittersweet Victory from Department of Justice." <em>ACLU SoCal</em>, aclusocal.org/news/japanese-latin-americans-imprisoned-us-during-wwii-win-bittersweet-victory-department-justice. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">"Japanese American Relocation." <em>History.com</em>, A&amp;E Television Networks, www.history.com/articles/japanese-american-relocation. Accessed June 2026.</p>
+        </div>
+
+        <div class="source-entry">
+          <span class="source-label-tag secondary">Secondary</span>
+          <p class="source-citation">"OBITUARY: Art Shibayama, Fighter for Japanese Latin American Redress." <em>Rafu Shimpo</em>, 23 Aug. 2018, rafu.com/2018/08/obituary-art-shibayama-fighter-for-japanese-latin-american-redress/.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('data-page') === pageId);
+    });
+    document.querySelectorAll('.mobile-dropdown a').forEach(a => {
+      a.classList.toggle('active', a.textContent.toLowerCase().replace(/\s+/g,'') === pageId.replace(/\s+/g,''));
+    });
+    document.getElementById('mobileDropdown').classList.remove('open');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleMobileNav() {
+    document.getElementById('mobileDropdown').classList.toggle('open');
+  }
+
+  document.addEventListener('click', function(e) {
+    const mn = document.querySelector('.mobile-nav');
+    if (mn && !mn.contains(e.target)) {
+      document.getElementById('mobileDropdown').classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
